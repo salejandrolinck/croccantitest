@@ -25,15 +25,30 @@ h1,h2,h3{margin:0}
 
 /* loader: tubos flotando */
 #ld{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer}
-#ld .hf{position:absolute;top:0;bottom:0;width:50.5%;background:#F3C5CC;transition:transform 1s cubic-bezier(.7,0,.25,1)}
-#ld .hf.l{left:0}#ld .hf.r{right:0}
+#ld .pink{position:absolute;inset:0;background:#F3C5CC;transition:opacity .7s ease}
+/* ascensor clásico */
+.lift{position:absolute;inset:0;--th:clamp(90px,15vh,150px);transition:transform 1.6s cubic-bezier(.6,0,.3,1)}
+.lt-top{position:absolute;left:0;right:0;top:0;height:var(--th);background:linear-gradient(#9c1a1f,#881317 60%,#5e0d10);border-bottom:6px solid #D1AA5A;box-shadow:inset 0 -14px 0 -8px #F9DA81,0 6px 16px rgba(0,0,0,.4);display:grid;place-items:center}
+.dial{position:relative;width:calc(var(--th)*1.5);height:calc(var(--th)*.75);margin-top:calc(var(--th)*.12);border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 100%,#FDF8F1 0 54%,transparent 55%),repeating-conic-gradient(from -90deg at 50% 100%,#5C2918 0 1.5deg,transparent 1.5deg 22.5deg),radial-gradient(circle at 50% 100%,#FDF8F1 0 70%,#D1AA5A 71% 100%);box-shadow:0 0 0 5px #D1AA5A,0 0 0 8px #5e0d10;overflow:hidden}
+.nd{position:absolute;left:50%;bottom:0;width:3px;height:78%;margin-left:-1.5px;background:#003893;border-radius:3px;transform-origin:50% 100%;transform:rotate(-80deg);transition:transform 1.3s cubic-bezier(.4,1.4,.5,1)}
+.nd::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#D1AA5A}
+.door{position:absolute;top:var(--th);bottom:0;width:50%;transition:transform 1.4s cubic-bezier(.65,0,.25,1);
+background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 3px),linear-gradient(90deg,#8a6228,#c99a4a 18%,#f3dc95 45%,#e2bd6a 62%,#a77a34 88%,#7a5420)}
+.door.l{left:0;box-shadow:inset -3px 0 0 rgba(60,35,10,.55)}.door.r{right:0;box-shadow:inset 3px 0 0 rgba(255,240,200,.4)}
+.door::before{content:"";position:absolute;inset:7% 14%;border:3px solid rgba(110,70,20,.55);box-shadow:inset 0 0 0 10px rgba(255,236,180,.18),inset 0 0 0 13px rgba(110,70,20,.45),0 0 0 6px rgba(255,236,180,.2)}
+.door::after{content:"";position:absolute;left:50%;top:50%;width:min(22vw,180px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border:3px solid rgba(110,70,20,.5);background:repeating-conic-gradient(from 45deg,rgba(110,70,20,.28) 0 7.5deg,transparent 7.5deg 15deg);box-shadow:inset 0 0 0 10px rgba(255,236,180,.2)}
+#ld.lift-on .pink,#ld.lift-on #sky,#ld.lift-on #bell{opacity:0;pointer-events:none}
+#ld.lift-on .nd{transform:rotate(0deg)}
+#ld.open .door.l{transform:translateX(-101%)}#ld.open .door.r{transform:translateX(101%)}
+#ld.open .lift{transform:scale(1.08)}
+.lt-top{transition:transform .9s cubic-bezier(.6,0,.3,1) .5s}#ld.open .lt-top{transform:translateY(-110%)}
+#ld.gone{opacity:0;transition:opacity .5s}
 #sky{position:absolute;inset:0;transition:opacity .35s}
 #sky .ly{position:absolute;inset:-6%;transition:transform .8s ease-out}
 #sky img{position:absolute;width:auto;opacity:0;animation:fin .9s ease-out forwards,flt var(--d) ease-in-out infinite alternate}
 #sky .far img{filter:blur(3px) saturate(.7)}#sky .mid img{filter:blur(1px)}#sky .near img{filter:drop-shadow(0 22px 22px rgba(92,41,24,.28))}
 @keyframes fin{to{opacity:var(--o)}}
 @keyframes flt{from{transform:translateY(var(--y0)) rotate(var(--r0))}to{transform:translateY(var(--y1)) rotate(var(--r1))}}
-#ld.out #sky,#ld.out #bell{opacity:0}
 #bell{all:unset;position:absolute;left:50%;top:50%;width:min(300px,46vw);aspect-ratio:600/633;transform:translate(-50%,-46%);cursor:pointer;z-index:3;transition:opacity .4s;-webkit-tap-highlight-color:transparent}
 #bell:focus-visible{outline:3px solid #003893;outline-offset:12px;border-radius:24px}
 #bell .bl{position:absolute;inset:0;display:block;animation:ask 3.2s ease-in-out 1.5s infinite;filter:drop-shadow(0 26px 22px rgba(92,41,24,.32))}
@@ -47,7 +62,6 @@ h1,h2,h3{margin:0}
 #bell.ring .wv+.wv{animation-delay:.12s}
 @keyframes wave{0%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
 @keyframes ask{0%,82%,100%{transform:none}86%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}94%{transform:rotate(-1.5deg)}}
-#ld.out .hf.l{transform:translateX(-101%)}#ld.out .hf.r{transform:translateX(101%)}
 body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#sky img{animation:fin .3s forwards}}
 
@@ -87,7 +101,8 @@ body{overflow:hidden}
 </head>
 <body class="lock">
 <div id="ld">
-  <div class="hf l"></div><div class="hf r"></div>
+  <div class="lift" aria-hidden="true"><div class="lt-top"><div class="dial"><i class="nd"></i></div></div><div class="door l"></div><div class="door r"></div></div>
+  <div class="pink"></div>
   <div id="sky" aria-hidden="true"><div class="ly far"></div><div class="ly mid"></div><div class="ly near"></div></div>
   <button id="bell" aria-label="Tocá el timbre dos veces para entrar"><span class="bl"><img class="bk" src="img/timbre-boton.webp" alt=""><img class="bb" src="img/timbre.webp" alt=""></span><i class="wv"></i><i class="wv"></i></button>
 </div>
@@ -177,7 +192,9 @@ if(ld){
   if(!rm)ld.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
     L.forEach(l=>l.el.style.transform=`translate(${-x*l.k}px,${-y*l.k}px)`)});
   let done=false,hits=0,ac=null;
-  const finish=()=>{if(done)return;done=true;ld.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>ld.remove(),1100)};
+  const finish=()=>{if(done)return;done=true;ld.classList.add('lift-on');
+    setTimeout(()=>{ding();ld.classList.add('open');document.body.classList.remove('lock')},1500);
+    setTimeout(()=>ld.classList.add('gone'),2700);setTimeout(()=>ld.remove(),3300)};
   // ding de timbre de recepción, sintetizado (sin archivos de audio)
   const ding=()=>{try{
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
@@ -196,7 +213,7 @@ if(ld){
     if(done)return;hits++;ding();
     bell.classList.add('hit','down');bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring');
     setTimeout(()=>bell.classList.remove('down'),110);
-    if(hits>=2)setTimeout(finish,650);
+    if(hits>=2)setTimeout(finish,450);
   });
 }
 }
