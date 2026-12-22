@@ -33,7 +33,20 @@ h1,h2,h3{margin:0}
 #sky .far img{filter:blur(3px) saturate(.7)}#sky .mid img{filter:blur(1px)}#sky .near img{filter:drop-shadow(0 22px 22px rgba(92,41,24,.28))}
 @keyframes fin{to{opacity:var(--o)}}
 @keyframes flt{from{transform:translateY(var(--y0)) rotate(var(--r0))}to{transform:translateY(var(--y1)) rotate(var(--r1))}}
-#ld.out #sky{opacity:0}
+#ld.out #sky,#ld.out #bell{opacity:0}
+#bell{all:unset;position:absolute;left:50%;top:50%;width:min(300px,46vw);aspect-ratio:600/633;transform:translate(-50%,-46%);cursor:pointer;z-index:3;transition:opacity .4s;-webkit-tap-highlight-color:transparent}
+#bell:focus-visible{outline:3px solid #003893;outline-offset:12px;border-radius:24px}
+#bell .bl{position:absolute;inset:0;display:block;animation:ask 3.2s ease-in-out 1.5s infinite;filter:drop-shadow(0 26px 22px rgba(92,41,24,.32))}
+#bell.hit .bl{animation:none}
+#bell img{position:absolute;inset:0;width:100%;height:100%}
+#bell .bk{transition:transform .07s ease-in}
+#bell.down .bk{transform:translateY(4.5%)}
+#bell.down .bl{transform:scale(1.015,.985);transform-origin:50% 100%}
+#bell .wv{position:absolute;left:50%;top:38%;width:70%;aspect-ratio:1;border:3px solid #fff;border-radius:50%;opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
+#bell.ring .wv{animation:wave .9s ease-out}
+#bell.ring .wv+.wv{animation-delay:.12s}
+@keyframes wave{0%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
+@keyframes ask{0%,82%,100%{transform:none}86%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}94%{transform:rotate(-1.5deg)}}
 #ld.out .hf.l{transform:translateX(-101%)}#ld.out .hf.r{transform:translateX(101%)}
 body.lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#sky img{animation:fin .3s forwards}}
@@ -73,9 +86,10 @@ body{overflow:hidden}
 </style>
 </head>
 <body class="lock">
-<div id="ld" role="status" aria-label="Cargando Croccanti" title="Tocá para entrar">
+<div id="ld">
   <div class="hf l"></div><div class="hf r"></div>
   <div id="sky" aria-hidden="true"><div class="ly far"></div><div class="ly mid"></div><div class="ly near"></div></div>
+  <button id="bell" aria-label="Tocá el timbre dos veces para entrar"><span class="bl"><img class="bk" src="img/timbre-boton.webp" alt=""><img class="bb" src="img/timbre.webp" alt=""></span><i class="wv"></i><i class="wv"></i></button>
 </div>
 <main class="mesa" id="mesa"><h1 class="sr">Croccanti · Que suene el crunch. Memotest: levantá los platos y encontrá los pares.</h1></main>
 <p class="sr" id="say" aria-live="polite"></p>
@@ -162,12 +176,28 @@ if(ld){
   }});
   if(!rm)ld.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
     L.forEach(l=>l.el.style.transform=`translate(${-x*l.k}px,${-y*l.k}px)`)});
-  let done=false,loaded=document.readyState==='complete';addEventListener('load',()=>loaded=true);
+  let done=false,hits=0,ac=null;
   const finish=()=>{if(done)return;done=true;ld.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>ld.remove(),1100)};
-  const tryEnd=()=>loaded?finish():setTimeout(tryEnd,150);
-  setTimeout(tryEnd,rm?600:3800);
-  ld.addEventListener('click',finish);
-  setTimeout(finish,9000);
+  // ding de timbre de recepción, sintetizado (sin archivos de audio)
+  const ding=()=>{try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const t=ac.currentTime,out=ac.createGain();out.gain.value=.5;out.connect(ac.destination);
+    [[2350,1,2.2],[2350*2.76,.32,1.1],[2350*5.4,.12,.5],[2350*1.003,.6,2.4]].forEach(([f,g,d])=>{
+      const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f;
+      v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.004);v.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(v).connect(out);o.start(t);o.stop(t+d+.05)});
+    const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.03,ac.sampleRate),c=b.getChannelData(0);
+    for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);
+    const hp=ac.createBiquadFilter(),nv=ac.createGain();hp.type='highpass';hp.frequency.value=3000;nv.gain.value=.25;
+    n.buffer=b;n.connect(hp).connect(nv).connect(out);n.start(t);
+  }catch(e){}};
+  const bell=$('bell');
+  bell.addEventListener('click',()=>{
+    if(done)return;hits++;ding();
+    bell.classList.add('hit','down');bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring');
+    setTimeout(()=>bell.classList.remove('down'),110);
+    if(hits>=2)setTimeout(finish,650);
+  });
 }
 }
 </script>
