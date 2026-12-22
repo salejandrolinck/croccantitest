@@ -140,10 +140,11 @@ footer img{width:120px}
 #ld::before{top:0}#ld::after{bottom:0}
 #ld.out{transform:translateY(-100%)}
 #ld img{width:min(340px,70vw)}
-#ld svg{width:min(460px,88vw);height:auto;overflow:visible}
-#ld .ros{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-#ld.full .ros{transform:scale(1)}
-#ld.full svg{animation:crunch .3s .3s}
+#ld .tb{position:relative;width:min(440px,82vw,60vh);margin:clamp(8px,2vh,20px) 0;transform:rotate(-6deg)}
+#ld .tb img{width:100%}
+#ld .t0{filter:brightness(0);opacity:.25}
+#ld .t1{position:absolute;inset:0;--k:0;-webkit-mask-image:linear-gradient(to left,#000 calc(var(--k)*100%),transparent calc(var(--k)*100% + 12%));mask-image:linear-gradient(to left,#000 calc(var(--k)*100%),transparent calc(var(--k)*100% + 12%));filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+#ld.full .tb{animation:crunch .35s}
 #ld p{margin:0;font:clamp(14px,2vw,18px) var(--blk);letter-spacing:.14em;text-transform:uppercase;color:var(--cr);text-align:center}
 #ld p b{color:var(--am);font-weight:400}
 body.lock{overflow:hidden}
@@ -156,24 +157,7 @@ body.lock{overflow:hidden}
 <body class="lock">
 <div id="ld" role="status" aria-label="Cargando Croccanti" title="Tocá para entrar">
   <img src="img/logo3d.png" alt="">
-  <svg viewBox="0 0 420 220" aria-hidden="true">
-    <defs>
-      <clipPath id="ldin"><rect x="72" y="74" width="276" height="72" rx="36"/></clipPath>
-      <pattern id="ldcr" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="16" height="16" fill="#D1833F"/><rect width="6" height="16" fill="#b86d2e"/><circle cx="12" cy="5" r="1.6" fill="#F9DA81"/></pattern>
-      <linearGradient id="ldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c47a3a"/><stop offset=".45" stop-color="#9a5424"/><stop offset="1" stop-color="#6e3615"/></linearGradient>
-    </defs>
-    <g transform="rotate(-14 210 110)">
-      <rect x="54" y="56" width="312" height="108" rx="54" fill="url(#ldcr)" stroke="#5C2918" stroke-width="4"/>
-      <rect x="72" y="74" width="276" height="72" rx="36" fill="#FDF8F1"/>
-      <g clip-path="url(#ldin)">
-        <rect id="ldf" x="36" y="74" width="0" height="72" fill="url(#ldg)"/>
-        <circle id="ldc" cx="36" cy="110" r="36" fill="url(#ldg)"/>
-        <rect id="ldh" x="36" y="84" width="0" height="7" rx="3.5" fill="#e9b07a" opacity=".7"/>
-      </g>
-      <g class="ros" fill="url(#ldg)" stroke="#5C2918" stroke-width="2"><circle cx="50" cy="96" r="20"/><circle cx="44" cy="124" r="20"/><circle cx="30" cy="108" r="22"/></g>
-      <g class="ros" fill="url(#ldg)" stroke="#5C2918" stroke-width="2"><circle cx="370" cy="96" r="20"/><circle cx="376" cy="124" r="20"/><circle cx="390" cy="108" r="22"/></g>
-    </g>
-  </svg>
+  <div class="tb" aria-hidden="true"><img class="t0" src="img/tubo.webp" alt=""><img class="t1" id="ldt" src="img/tubo.webp" alt=""></div>
   <p>Cargando el relleno <b id="ldp">0%</b></p>
 </div>
 <div class="chk"></div>
@@ -352,12 +336,12 @@ render();
 {
 const $=id=>document.getElementById(id),ld=$('ld');
 if(ld){
-  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=rm?500:2600,f=$('ldf'),c=$('ldc'),h=$('ldh'),pc=$('ldp');
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=rm?500:2600,tb=$('ldt'),pc=$('ldp');
   let t0=null,loaded=document.readyState==='complete',done=false;
   addEventListener('load',()=>loaded=true);
-  const set=k=>{const w=k*276;f.setAttribute('width',w);c.setAttribute('cx',36+w);h.setAttribute('width',Math.max(0,w-40));pc.textContent=Math.round(k*100)+'%'};
+  const set=k=>{tb.style.setProperty('--k',k.toFixed(3));pc.textContent=Math.round(k*100)+'%'};
   const finish=()=>{if(done)return;done=true;set(1);ld.classList.add('full');
-    setTimeout(()=>{ld.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>ld.remove(),800)},rm?100:900)};
+    setTimeout(()=>{ld.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>ld.remove(),800)},rm?100:700)};
   const step=ts=>{if(done)return;t0??=ts;let k=Math.min(1,(ts-t0)/T);k=1-(1-k)**3;if(!loaded)k=Math.min(k,.92);set(k);
     if(k>=1)finish();else requestAnimationFrame(step)};
   requestAnimationFrame(step);
