@@ -29,19 +29,23 @@ h1,h2,h3{margin:0}
 .sc{position:absolute;inset:0;background:center/cover no-repeat;}
 .sc.desk{background-image:url(img/mostrador.webp)}
 .sc.lift{left:100%;right:-100%}
-.sc.lift .dr{position:absolute;inset:0;background:url(img/ascensor.webp) center/cover no-repeat;transition:transform .75s cubic-bezier(.6,0,.2,1)}
+.sc.lift .dr{position:absolute;inset:0;background:url(img/ascensor.webp) center/cover no-repeat;transition:transform 1.6s cubic-bezier(.55,0,.25,1)}
 .sc.lift .dr.l{clip-path:inset(0 50% 0 0)}.sc.lift .dr.r{clip-path:inset(0 0 0 50%)}
-#bell{all:unset;position:absolute;left:50%;top:61.5%;width:8.5%;aspect-ratio:600/633;transform:translate(-50%,-100%);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
-#bell .bl{position:absolute;inset:0;display:block;animation:ask 3.2s ease-in-out 1.2s infinite;filter:drop-shadow(0 6px 5px rgba(40,10,5,.45))}
+#bell{all:unset;position:absolute;left:50%;top:79%;width:19%;aspect-ratio:600/633;transform:translate(-50%,-100%);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+#bell .bl{position:absolute;inset:0;display:block;-webkit-box-reflect:below -2px linear-gradient(transparent 62%,rgba(0,0,0,.28));animation:ask 3.2s ease-in-out 1.2s infinite;filter:drop-shadow(0 6px 5px rgba(40,10,5,.45))}
 /* giro de cámara y avance */
-#ld .strip{transition:transform .75s cubic-bezier(.65,0,.35,1)}
-#ld.turn .strip{transform:translate(-150%,-50%);animation:blur .75s ease-in-out}
-@keyframes blur{50%{filter:blur(7px) brightness(.9)}}
-#ld .sc.lift{transform-origin:50% 56%;transition:transform .6s cubic-bezier(.5,0,.3,1)}
+#ld .strip{transition:transform 2.2s cubic-bezier(.45,0,.2,1)}
+#ld.turn .strip{transform:translate(-150%,-50%)}
+#ld .sc.lift{transform-origin:50% 56%;transition:transform 1.9s cubic-bezier(.4,0,.25,1)}
+#ld .sc.desk{transform-origin:50% 70%;transition:transform 2.2s cubic-bezier(.45,0,.2,1)}
 #ld.walk .sc.lift{transform:scale(2.3)}
 #ld.open .dr.l{transform:translateX(-52%)}#ld.open .dr.r{transform:translateX(52%)}
 #ld.open{background:transparent}
-#ld.gone{opacity:0;transition:opacity .35s}
+#ld.gone{opacity:0;transition:opacity .6s}
+.hint{position:absolute;left:0;right:0;top:24%;text-align:center;font:500 clamp(17px,1.7vw,30px)/1 Jost,Futura,'Century Gothic',sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#5C2918;text-shadow:0 1px 0 rgba(255,235,220,.5);opacity:0;animation:hin 1.2s ease .6s forwards;transition:opacity .5s}
+.hint i{display:block;width:44px;height:1px;margin:14px auto 0;background:currentColor;opacity:.5}
+@keyframes hin{to{opacity:.9}}
+#ld.turn .hint,#bell.hit~.hint.done{opacity:0!important;animation:none}
 #bell:focus-visible{outline:3px solid #003893;outline-offset:12px;border-radius:24px}
 #bell.hit .bl{animation:none}
 #bell img{position:absolute;inset:0;width:100%;height:100%}
@@ -93,7 +97,7 @@ body{overflow:hidden}
 <body class="lock">
 <div id="ld">
   <div class="strip" id="strip">
-    <div class="sc desk"><button id="bell" aria-label="Tocá el timbre dos veces para entrar"><span class="bl"><img class="bk" src="img/timbre-boton.webp" alt=""><img class="bb" src="img/timbre.webp" alt=""></span><i class="wv"></i><i class="wv"></i></button></div>
+    <div class="sc desk"><button id="bell" aria-label="Tocá el timbre dos veces para entrar"><span class="bl"><img class="bk" src="img/timbre-boton.webp" alt=""><img class="bb" src="img/timbre.webp" alt=""></span><i class="wv"></i><i class="wv"></i></button><p class="hint">Tocá dos veces<i></i></p></div>
     <div class="sc lift" aria-hidden="true"><div class="dr l"></div><div class="dr r"></div></div>
   </div>
 </div>
@@ -169,10 +173,10 @@ if(ld){
   let done=false,hits=0,ac=null;
   const W=ms=>new Promise(r=>setTimeout(r,rm?Math.min(ms,80):ms));
   const finish=async()=>{if(done)return;done=true;
-    ld.classList.add('turn');await W(760);            // giro hacia el ascensor
-    ld.classList.add('walk');await W(560);            // avanza
-    ding();ld.classList.add('open');document.body.classList.remove('lock');await W(520);
-    ld.classList.add('gone');await W(360);ld.remove()};
+    ld.classList.add('turn');await W(2250);           // la cámara gira hacia el ascensor
+    ld.classList.add('walk');await W(1750);           // camina hasta las puertas
+    ding();await W(250);ld.classList.add('open');document.body.classList.remove('lock');await W(1300);
+    ld.classList.add('gone');await W(650);ld.remove()};
   // ding de timbre de recepción, sintetizado (sin archivos de audio)
   const ding=()=>{try{
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
@@ -191,7 +195,7 @@ if(ld){
     if(done)return;hits++;ding();
     bell.classList.add('hit','down');bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring');
     setTimeout(()=>bell.classList.remove('down'),110);
-    if(hits>=2)setTimeout(finish,250);
+    if(hits>=2)setTimeout(finish,700);
   });
 }
 }
