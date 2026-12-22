@@ -23,35 +23,26 @@ h1,h2,h3{margin:0}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
 .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--am);outline-offset:3px}
 
-/* loader: tubos flotando */
-#ld{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer}
-#ld .pink{position:absolute;inset:0;background:#F3C5CC;transition:opacity .7s ease}
-/* ascensor clásico */
-.lift{position:absolute;inset:0;--th:clamp(90px,15vh,150px);transition:transform 1.6s cubic-bezier(.6,0,.3,1)}
-.lt-top{position:absolute;left:0;right:0;top:0;height:var(--th);background:linear-gradient(#9c1a1f,#881317 60%,#5e0d10);border-bottom:6px solid #D1AA5A;box-shadow:inset 0 -14px 0 -8px #F9DA81,0 6px 16px rgba(0,0,0,.4);display:grid;place-items:center}
-.dial{position:relative;width:calc(var(--th)*1.5);height:calc(var(--th)*.75);margin-top:calc(var(--th)*.12);border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 100%,#FDF8F1 0 54%,transparent 55%),repeating-conic-gradient(from -90deg at 50% 100%,#5C2918 0 1.5deg,transparent 1.5deg 22.5deg),radial-gradient(circle at 50% 100%,#FDF8F1 0 70%,#D1AA5A 71% 100%);box-shadow:0 0 0 5px #D1AA5A,0 0 0 8px #5e0d10;overflow:hidden}
-.nd{position:absolute;left:50%;bottom:0;width:3px;height:78%;margin-left:-1.5px;background:#003893;border-radius:3px;transform-origin:50% 100%;transform:rotate(-80deg);transition:transform 1.3s cubic-bezier(.4,1.4,.5,1)}
-.nd::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#D1AA5A}
-.door{position:absolute;top:var(--th);bottom:0;width:50%;transition:transform 1.4s cubic-bezier(.65,0,.25,1);
-background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 3px),linear-gradient(90deg,#8a6228,#c99a4a 18%,#f3dc95 45%,#e2bd6a 62%,#a77a34 88%,#7a5420)}
-.door.l{left:0;box-shadow:inset -3px 0 0 rgba(60,35,10,.55)}.door.r{right:0;box-shadow:inset 3px 0 0 rgba(255,240,200,.4)}
-.door::before{content:"";position:absolute;inset:7% 14%;border:3px solid rgba(110,70,20,.55);box-shadow:inset 0 0 0 10px rgba(255,236,180,.18),inset 0 0 0 13px rgba(110,70,20,.45),0 0 0 6px rgba(255,236,180,.2)}
-.door::after{content:"";position:absolute;left:50%;top:50%;width:min(22vw,180px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(45deg);border:3px solid rgba(110,70,20,.5);background:repeating-conic-gradient(from 45deg,rgba(110,70,20,.28) 0 7.5deg,transparent 7.5deg 15deg);box-shadow:inset 0 0 0 10px rgba(255,236,180,.2)}
-#ld.lift-on .pink,#ld.lift-on #sky,#ld.lift-on #bell{opacity:0;pointer-events:none}
-#ld.lift-on .nd{transform:rotate(0deg)}
-#ld.open .door.l{transform:translateX(-101%)}#ld.open .door.r{transform:translateX(101%)}
-#ld.open .lift{transform:scale(1.08)}
-.lt-top{transition:transform .9s cubic-bezier(.6,0,.3,1) .5s}#ld.open .lt-top{transform:translateY(-110%)}
-#ld.gone{opacity:0;transition:opacity .5s}
-#sky{position:absolute;inset:0;transition:opacity .35s}
-#sky .ly{position:absolute;inset:-6%;transition:transform .8s ease-out}
-#sky img{position:absolute;width:auto;opacity:0;animation:fin .9s ease-out forwards,flt var(--d) ease-in-out infinite alternate}
-#sky .far img{filter:blur(3px) saturate(.7)}#sky .mid img{filter:blur(1px)}#sky .near img{filter:drop-shadow(0 22px 22px rgba(92,41,24,.28))}
-@keyframes fin{to{opacity:var(--o)}}
-@keyframes flt{from{transform:translateY(var(--y0)) rotate(var(--r0))}to{transform:translateY(var(--y1)) rotate(var(--r1))}}
-#bell{all:unset;position:absolute;left:50%;top:50%;width:min(300px,46vw);aspect-ratio:600/633;transform:translate(-50%,-46%);cursor:pointer;z-index:3;transition:opacity .4s;-webkit-tap-highlight-color:transparent}
+/* entrada: hotel (mostrador -> giro -> ascensor) */
+#ld{position:fixed;inset:0;z-index:100;overflow:hidden;background:#2b0d0e}
+.strip{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%)}
+.sc{position:absolute;inset:0;background:center/cover no-repeat;}
+.sc.desk{background-image:url(img/mostrador.webp)}
+.sc.lift{left:100%;right:-100%}
+.sc.lift .dr{position:absolute;inset:0;background:url(img/ascensor.webp) center/cover no-repeat;transition:transform .75s cubic-bezier(.6,0,.2,1)}
+.sc.lift .dr.l{clip-path:inset(0 50% 0 0)}.sc.lift .dr.r{clip-path:inset(0 0 0 50%)}
+#bell{all:unset;position:absolute;left:50%;top:61.5%;width:8.5%;aspect-ratio:600/633;transform:translate(-50%,-100%);cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+#bell .bl{position:absolute;inset:0;display:block;animation:ask 3.2s ease-in-out 1.2s infinite;filter:drop-shadow(0 6px 5px rgba(40,10,5,.45))}
+/* giro de cámara y avance */
+#ld .strip{transition:transform .75s cubic-bezier(.65,0,.35,1)}
+#ld.turn .strip{transform:translate(-150%,-50%);animation:blur .75s ease-in-out}
+@keyframes blur{50%{filter:blur(7px) brightness(.9)}}
+#ld .sc.lift{transform-origin:50% 56%;transition:transform .6s cubic-bezier(.5,0,.3,1)}
+#ld.walk .sc.lift{transform:scale(2.3)}
+#ld.open .dr.l{transform:translateX(-52%)}#ld.open .dr.r{transform:translateX(52%)}
+#ld.open{background:transparent}
+#ld.gone{opacity:0;transition:opacity .35s}
 #bell:focus-visible{outline:3px solid #003893;outline-offset:12px;border-radius:24px}
-#bell .bl{position:absolute;inset:0;display:block;animation:ask 3.2s ease-in-out 1.5s infinite;filter:drop-shadow(0 26px 22px rgba(92,41,24,.32))}
 #bell.hit .bl{animation:none}
 #bell img{position:absolute;inset:0;width:100%;height:100%}
 #bell .bk{transition:transform .07s ease-in}
@@ -63,7 +54,7 @@ background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,
 @keyframes wave{0%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
 @keyframes ask{0%,82%,100%{transform:none}86%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}94%{transform:rotate(-1.5deg)}}
 body.lock{overflow:hidden}
-@media(prefers-reduced-motion:reduce){#sky img{animation:fin .3s forwards}}
+@media(prefers-reduced-motion:reduce){#ld.turn .strip{animation-duration:.01s}}
 
 html,body{height:100%}
 body{overflow:hidden}
@@ -101,10 +92,10 @@ body{overflow:hidden}
 </head>
 <body class="lock">
 <div id="ld">
-  <div class="lift" aria-hidden="true"><div class="lt-top"><div class="dial"><i class="nd"></i></div></div><div class="door l"></div><div class="door r"></div></div>
-  <div class="pink"></div>
-  <div id="sky" aria-hidden="true"><div class="ly far"></div><div class="ly mid"></div><div class="ly near"></div></div>
-  <button id="bell" aria-label="Tocá el timbre dos veces para entrar"><span class="bl"><img class="bk" src="img/timbre-boton.webp" alt=""><img class="bb" src="img/timbre.webp" alt=""></span><i class="wv"></i><i class="wv"></i></button>
+  <div class="strip" id="strip">
+    <div class="sc desk"><button id="bell" aria-label="Tocá el timbre dos veces para entrar"><span class="bl"><img class="bk" src="img/timbre-boton.webp" alt=""><img class="bb" src="img/timbre.webp" alt=""></span><i class="wv"></i><i class="wv"></i></button></div>
+    <div class="sc lift" aria-hidden="true"><div class="dr l"></div><div class="dr r"></div></div>
+  </div>
 </div>
 <main class="mesa" id="mesa"><h1 class="sr">Croccanti · Que suene el crunch. Memotest: levantá los platos y encontrá los pares.</h1></main>
 <p class="sr" id="say" aria-live="polite"></p>
@@ -170,31 +161,18 @@ mesa.addEventListener('click',e=>{
 deal();
 }
 
-/* loader: tubos flotando */
+/* entrada: hotel */
 {
 const $=id=>document.getElementById(id),ld=$('ld');
 if(ld){
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T=['t1','t3','t5','t7','t8','t9','t10','t12','t13'];
-  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const L=[{el:ld.querySelector('.far'),n:12,h:[7,11],o:.55,d:[14,20],m:4,k:8},
-           {el:ld.querySelector('.mid'),n:9,h:[13,18],o:.85,d:[11,15],m:7,k:18},
-           {el:ld.querySelector('.near'),n:5,h:[26,36],o:1,d:[8,11],m:11,k:34}];
-  L.forEach(l=>{for(let i=0;i<l.n;i++){
-    const im=new Image(),h=l.h[0]+rnd()*(l.h[1]-l.h[0]),r=(rnd()*2-1)*35;
-    im.src='img/'+T[Math.floor(rnd()*T.length)]+'.webp';im.alt='';
-    Object.assign(im.style,{height:h+'vh',left:((i+.1+rnd()*.8)/l.n*100-4)+'%',top:(((i*.618+l.n*.3)%1)*85+rnd()*8-4)+'%',animationDelay:(rnd()*.5)+'s,0s'});
-    im.style.setProperty('--o',l.o);im.style.setProperty('--d',(l.d[0]+rnd()*(l.d[1]-l.d[0]))+'s');
-    im.style.setProperty('--y0',l.m+'vh');im.style.setProperty('--y1',-l.m+'vh');
-    im.style.setProperty('--r0',r+'deg');im.style.setProperty('--r1',(r+(rnd()*2-1)*14)+'deg');
-    l.el.appendChild(im);
-  }});
-  if(!rm)ld.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-    L.forEach(l=>l.el.style.transform=`translate(${-x*l.k}px,${-y*l.k}px)`)});
   let done=false,hits=0,ac=null;
-  const finish=()=>{if(done)return;done=true;ld.classList.add('lift-on');
-    setTimeout(()=>{ding();ld.classList.add('open');document.body.classList.remove('lock')},1500);
-    setTimeout(()=>ld.classList.add('gone'),2700);setTimeout(()=>ld.remove(),3300)};
+  const W=ms=>new Promise(r=>setTimeout(r,rm?Math.min(ms,80):ms));
+  const finish=async()=>{if(done)return;done=true;
+    ld.classList.add('turn');await W(760);            // giro hacia el ascensor
+    ld.classList.add('walk');await W(560);            // avanza
+    ding();ld.classList.add('open');document.body.classList.remove('lock');await W(520);
+    ld.classList.add('gone');await W(360);ld.remove()};
   // ding de timbre de recepción, sintetizado (sin archivos de audio)
   const ding=()=>{try{
     ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
@@ -213,7 +191,7 @@ if(ld){
     if(done)return;hits++;ding();
     bell.classList.add('hit','down');bell.classList.remove('ring');void bell.offsetWidth;bell.classList.add('ring');
     setTimeout(()=>bell.classList.remove('down'),110);
-    if(hits>=2)setTimeout(finish,450);
+    if(hits>=2)setTimeout(finish,250);
   });
 }
 }
