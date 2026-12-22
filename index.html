@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Propuesta de sitio web para Croccanti, marca de tubos crocantes rellenos tipo cannoli. Home navegable con medallón solar, damero azul y crema y abanicos en las esquinas, catálogo de sabores y un armador de caja interactivo. Estilo festivo de packaging italiano, en azul, caramelo y bordó.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Jost:wght@400;500&family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap">
 <style>
 :root{color-scheme:light;--az:#003893;--ca:#D1833F;--cr:#FDF8F1;--bo:#881317;--am:#F9DA81;--ma:#5C2918;--li:#BFA8E1;
 --disp:Fraunces,Georgia,serif;--blk:'Archivo Black',Impact,sans-serif}
@@ -134,30 +134,41 @@ footer img{width:120px}
 .fc b{display:block;font:14px var(--blk);letter-spacing:.1em;text-transform:uppercase;color:var(--am)}
 
 
-/* loader */
-#ld{position:fixed;inset:0;z-index:100;background:var(--az);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3vh,28px);padding:24px;cursor:pointer;transition:transform .7s cubic-bezier(.7,0,.3,1),opacity .4s}
-#ld::before,#ld::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-conic-gradient(var(--ca) 0 25%,var(--az) 0 50%) 0 0/14px 14px}
-#ld::before{top:0}#ld::after{bottom:0}
-#ld.out{transform:translateY(-100%)}
-#ld>img{width:min(300px,64vw)}
-#ld .tb{position:relative;width:min(720px,90vw,95vh);aspect-ratio:3/2;overflow:hidden;border-radius:18px;border:10px solid var(--ca);box-shadow:0 0 0 6px var(--bo),0 30px 60px rgba(0,10,40,.5)}
-#ld .tb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#ld .tb .m{--r:0px;-webkit-mask-image:radial-gradient(circle at 34% 63.6%,#000 calc(var(--r) - 24px),transparent var(--r));mask-image:radial-gradient(circle at 34% 63.6%,#000 calc(var(--r) - 24px),transparent var(--r))}
-#ld.full .tb{animation:crunch .35s}
-#ld p{margin:0;font:clamp(14px,2vw,18px) var(--blk);letter-spacing:.14em;text-transform:uppercase;color:var(--cr);text-align:center}
-#ld p b{color:var(--am);font-weight:400}
+/* loader: lluvia de tubos */
+#ld{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;font-family:Jost,Futura,'Century Gothic',sans-serif;color:#881317}
+#ld .hf{position:absolute;top:0;bottom:0;width:50.5%;background:#F3C5CC;transition:transform .9s cubic-bezier(.7,0,.25,1)}
+#ld .hf.l{left:0;background:#F3C5CC repeating-linear-gradient(90deg,transparent 0 46px,rgba(136,19,23,.06) 46px 48px)}
+#ld .hf.r{right:0;background:#F3C5CC repeating-linear-gradient(270deg,transparent 0 46px,rgba(136,19,23,.06) 46px 48px)}
+#ld .fr{position:absolute;inset:16px;border:2px solid #881317;outline:1px solid #881317;outline-offset:6px;pointer-events:none;transition:opacity .3s}
+#rain{position:absolute;inset:0;transition:opacity .3s}
+#rain img{position:absolute;top:0;height:min(24vh,210px);width:auto;transform:translate(-50%,-120%);animation:fall 1.7s cubic-bezier(.45,0,.9,.6) forwards;filter:drop-shadow(0 6px 6px rgba(92,41,24,.25))}
+@keyframes fall{from{transform:translate(-50%,-120%)}to{transform:translate(-50%,115vh)}}
+#ld .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;background:#FDF8F1;border:4px double #881317;outline:2px solid #FDF8F1;padding:clamp(20px,4vh,36px) clamp(24px,5vw,56px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 0 0 10px #F3C5CC,0 0 0 12px #881317;transition:opacity .3s;width:min(460px,84vw)}
+#ld .card small{font-size:12px;letter-spacing:.38em;text-transform:uppercase}
+#ld .card img{width:100%;height:auto}
+#ld .card i{font-style:normal;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#003893}
+#ld .card hr{width:40%;border:0;border-top:1px solid #881317;margin:2px 0}
+#ld .cnt{position:absolute;left:0;right:0;bottom:34px;margin:0;text-align:center;font-size:13px;letter-spacing:.3em;text-transform:uppercase;z-index:2;transition:opacity .3s}
+#ld.out .card,#ld.out #rain,#ld.out .cnt,#ld.out .fr{opacity:0}
+#ld.out .hf.l{transform:translateX(-101%)}#ld.out .hf.r{transform:translateX(101%)}
 body.lock{overflow:hidden}
-@keyframes crunch{25%{transform:rotate(-2deg) scale(1.03)}50%{transform:rotate(2deg)}75%{transform:rotate(-1deg)}}
-@media(prefers-reduced-motion:reduce){#ld.out{transform:none;opacity:0}}
+@media(prefers-reduced-motion:reduce){#rain{display:none}}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body class="lock">
 <div id="ld" role="status" aria-label="Cargando Croccanti" title="Tocá para entrar">
-  <img src="img/logo3d.png" alt="">
-  <div class="tb" id="ldt" aria-hidden="true"><img src="img/carga-1.webp" alt=""><img class="m" id="ld2" src="img/carga-2.webp" alt=""><img class="m" id="ld3" src="img/carga-3.webp" alt=""></div>
-  <p>Rellenando con dulce de leche <b id="ldp">0%</b></p>
+  <div class="hf l"></div><div class="hf r"></div>
+  <div id="rain" aria-hidden="true"></div>
+  <div class="fr"></div>
+  <div class="card">
+    <small>Una producción de</small>
+    <img src="img/logo-azul.png" alt="Croccanti">
+    <hr>
+    <i>Capítulo uno: la lluvia</i>
+  </div>
+  <p class="cnt">Tubo Nº <b id="ldp">000</b></p>
 </div>
 <div class="chk"></div>
 <header>
@@ -331,22 +342,29 @@ ln.addEventListener('click',e=>{if(e.target.closest('a')){ln.classList.remove('o
 render();
 }
 
-/* loader */
+/* loader: lluvia de tubos */
 {
 const $=id=>document.getElementById(id),ld=$('ld');
 if(ld){
-  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=rm?500:3200,tb=$('ldt'),pc=$('ldp');
-  let t0=null,loaded=document.readyState==='complete',done=false;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,rain=$('rain'),pc=$('ldp');
+  const A=['t7','t1','t9','t5','t12','t3'],B=['t10','t3','t13','t1','t8','t5'];
+  const cols=innerWidth<600?7:11,half=(cols-1)/2,rows=5,gap=Math.min(innerWidth/(cols+1),120);
+  let n=0,done=false,loaded=document.readyState==='complete';
   addEventListener('load',()=>loaded=true);
-  const i2=$('ld2'),i3=$('ld3'),cl=x=>Math.max(0,Math.min(1,x));
-  const set=k=>{const W=tb.clientWidth*.2+24;i2.style.setProperty('--r',(cl((k-.08)/.5)*W).toFixed(1)+'px');i3.style.setProperty('--r',(cl((k-.55)/.42)*W).toFixed(1)+'px');pc.textContent=Math.round(k*100)+'%'};
-  const finish=()=>{if(done)return;done=true;set(1);ld.classList.add('full');
-    setTimeout(()=>{ld.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>ld.remove(),800)},rm?100:700)};
-  const step=ts=>{if(done)return;t0??=ts;let k=Math.min(1,(ts-t0)/T);k=1-(1-k)**3;if(!loaded)k=Math.min(k,.92);set(k);
-    if(k>=1)finish();else requestAnimationFrame(step)};
-  requestAnimationFrame(step);
+  const total=cols*rows,last=rm?0:((rows-1)*.32+half*.07+1.7)*1000;
+  if(!rm)for(let r=0;r<rows;r++)for(let c=-half;c<=half;c++){
+    const d=Math.abs(c),im=new Image(),delay=r*.32+d*.07;
+    im.src='img/'+(r%2?B:A)[d]+'.webp';im.alt='';
+    im.style.left=`calc(50% + ${c*gap}px)`;im.style.animationDelay=delay+'s';
+    if(c<0)im.style.scale='-1 1';
+    rain.appendChild(im);
+    setTimeout(()=>{n++;pc.textContent=String(n).padStart(3,'0')},delay*1000+250);
+  }
+  const finish=()=>{if(done)return;done=true;ld.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>ld.remove(),1000)};
+  const tryEnd=()=>loaded?finish():setTimeout(tryEnd,150);
+  setTimeout(tryEnd,rm?400:last-350);
   ld.addEventListener('click',finish);
-  setTimeout(finish,8000);
+  setTimeout(finish,9000);
 }
 }
 </script>
