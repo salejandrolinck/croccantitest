@@ -36,28 +36,27 @@ header{position:sticky;top:0;z-index:20;background:var(--az)}
 @media(max-width:860px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--az);flex-direction:column;gap:0;padding:8px 24px 20px;border-bottom:6px solid var(--ca)}
 .links.open{display:flex}.burger{display:inline-grid;place-items:center}.cart span{display:none}}
 
-/* hero */
-.hero{padding:clamp(12px,2.5vw,32px)}
-.f1{background:var(--ca) radial-gradient(circle,var(--az) 2.5px,transparent 3px) 0 0/18px 18px;padding:clamp(10px,1.4vw,18px)}
-.f2{background:var(--bo);padding:6px}
-.f3{background:linear-gradient(135deg,var(--az) 25%,transparent 25%) -11px 0/22px 22px,linear-gradient(225deg,var(--az) 25%,transparent 25%) -11px 0/22px 22px,var(--am);padding:clamp(10px,1.2vw,14px)}
-.field{position:relative;overflow:hidden;background:repeating-conic-gradient(var(--az) 0 25%,var(--cr) 0 50%) 0 0/36px 36px;display:flex;flex-direction:column;align-items:center;gap:34px;padding:48px 16px 40px}
-.fan{position:absolute;width:260px;height:260px;border-radius:50%;background:repeating-conic-gradient(var(--bo) 0 6deg,var(--cr) 6deg 12deg);border:10px solid var(--ca);box-shadow:0 0 0 8px var(--am)}
-.fan:nth-child(1){top:-130px;left:-130px}.fan:nth-child(2){top:-130px;right:-130px}.fan:nth-child(3){bottom:-130px;left:-130px}.fan:nth-child(4){bottom:-130px;right:-130px}
-.med{position:relative;z-index:1;width:min(560px,82vw,62vh);aspect-ratio:1;container-type:inline-size;border-radius:50%;background:var(--am);padding:2%;box-shadow:0 0 0 10px var(--ca),0 0 0 16px var(--bo),0 30px 60px rgba(0,20,70,.35)}
-.rays{position:absolute;inset:2%;border-radius:50%;background:repeating-conic-gradient(var(--az) 0 5deg,var(--ca) 5deg 10deg);animation:spin 60s linear infinite}
-.core{position:absolute;inset:16%;border-radius:50%;background:var(--cr);padding:10px}
-.core div{width:100%;height:100%;border-radius:50%;background:var(--az);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,14px);padding:9%;text-align:center}.core div{gap:2.4cqi}
-.core small{font:max(8px,2.8cqi) var(--blk);letter-spacing:.2em;white-space:nowrap;text-transform:uppercase;color:var(--am)}
-.core hr{width:60%;border:0;height:3px;background:var(--ca);margin:0}
-.core p{margin:0;font:max(9px,3.8cqi) var(--blk);letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;color:var(--cr)}
-.prod{position:absolute;z-index:2;filter:drop-shadow(0 18px 24px rgba(40,10,0,.4))}
-.p1{right:4%;bottom:24px;width:min(300px,28vw);animation:bob 5s ease-in-out infinite;--r:-6deg}
-.p2{left:5%;top:70px;width:min(250px,25vw);animation:bob 6s ease-in-out infinite reverse;--r:14deg}
-.hcta{position:relative;z-index:3;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+/* home: mesa de platos */
+.mesa{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);height:100vh;height:100svh;min-height:600px}
+.pl{position:relative;overflow:hidden;display:grid;place-items:center;text-decoration:none;background:linear-gradient(90deg,var(--l),var(--r));container-type:size;cursor:pointer;outline-offset:-6px}
+.pl>*{grid-area:1/1}
+.pt{height:min(92cqh,92cqw);width:auto;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 88%,transparent);mask:radial-gradient(closest-side,#000 88%,transparent)}
+.tb{position:relative;z-index:1;height:min(44cqh,44cqw);filter:drop-shadow(7px 11px 7px rgba(50,25,10,.38)) drop-shadow(2px 3px 2px rgba(50,25,10,.3));transition:transform .5s cubic-bezier(.3,1.5,.5,1),filter .5s;pointer-events:none}
+.tb img{height:100%;width:auto;transform:rotate(var(--a));transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.tb.w{height:auto;width:min(46cqh,46cqw)}.tb.w img{width:100%;height:auto}
+.ring{position:absolute;z-index:2;width:min(100cqh,100cqw);aspect-ratio:1;justify-self:center;align-self:center;opacity:0;transform:scale(.86) rotate(-20deg);transition:opacity .35s,transform .7s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
+.ring text{font:6px var(--blk);letter-spacing:.06em;text-transform:uppercase;fill:var(--ink)}
+.ring g{transform-origin:50px 50px;animation:spin 26s linear infinite}
+.pl:hover .ring,.pl:focus-visible .ring{opacity:1;transform:none}
+.pl:hover .tb,.pl:focus-visible .tb{transform:translateY(-3%) scale(1.07);filter:drop-shadow(14px 22px 12px rgba(50,25,10,.32)) drop-shadow(3px 5px 3px rgba(50,25,10,.25))}
+.pl:hover .tb img,.pl:focus-visible .tb img{transform:rotate(calc(var(--a) + 8deg))}
+.mesa:hover .pl:not(:hover) .pt{filter:saturate(.75) brightness(.96)}
+.pt{transition:filter .4s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @keyframes spin{to{transform:rotate(1turn)}}
-@keyframes bob{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-14px)}}
-@media(max-width:700px){.field{padding:40px 12px 150px}.p1{width:44vw;right:2%;bottom:70px}.p2{width:34vw;left:2%;top:20px}.fan{width:160px;height:160px}.fan:nth-child(-n+2){top:-80px}.fan:nth-child(n+3){bottom:-80px}.fan:nth-child(odd){left:-80px}.fan:nth-child(even){right:-80px}}
+@media(hover:none) and (pointer:coarse){.ring{opacity:1;transform:none}}
+@media(max-width:700px){.mesa{grid-template-columns:1fr;grid-template-rows:none;height:auto;min-height:0}.pl{height:88vw}}
+@media(prefers-reduced-motion:reduce){.ring g{animation:none}}
 
 /* marquee */
 .band{background:var(--ca);border-block:6px solid var(--bo);overflow:hidden;padding:16px 0}
@@ -157,8 +156,12 @@ body.lock{overflow:hidden}
   <div class="hf l"></div><div class="hf r"></div>
   <div id="sky" aria-hidden="true"><div class="ly far"></div><div class="ly mid"></div><div class="ly near"></div></div>
 </div>
+
+
+<main id="top">
+<nav class="mesa" id="mesa" aria-label="Menú principal"><h1 class="sr">Croccanti · Que suene el crunch</h1></nav>
 <div class="chk"></div>
-<header>
+<header id="hdr">
   <div class="wrap nav">
     <a href="#top" aria-label="Croccanti, inicio"><img src="img/logo-crema.png" alt="Croccanti"></a>
     <nav class="links" id="links">
@@ -173,27 +176,6 @@ body.lock{overflow:hidden}
     </div>
   </div>
 </header>
-
-<main id="top">
-<div class="hero">
-  <div class="f1"><div class="f2"><div class="f3">
-    <div class="field">
-      <div class="fan"></div><div class="fan"></div><div class="fan"></div><div class="fan"></div>
-      <div class="med">
-        <div class="rays"></div>
-        <div class="core"><div>
-          <h1 style="line-height:0"><img src="img/logo3d.png" alt="Croccanti"></h1>
-        </div></div>
-      </div>
-      <img class="prod p1" src="img/pila.webp" alt="Pila de tubos rellenos con topping crocante">
-      <img class="prod p2" src="img/duo.webp" alt="Dos tubos bañados con relleno de dulce">
-      <div class="hcta">
-        <a class="btn" href="#caja" style="background:var(--bo);color:var(--cr);box-shadow:0 0 0 4px var(--am)">Armá tu caja</a>
-        <a class="btn" href="#sabores" style="background:var(--cr);color:var(--az);box-shadow:0 0 0 4px var(--az)">Ver sabores</a>
-      </div>
-    </div>
-  </div></div></div>
-</div>
 
 <div class="band" aria-label="Que suene el crunch. Extra relleno. Dale volumen al crunch."><div id="mq" aria-hidden="true"></div></div>
 
@@ -271,6 +253,28 @@ const F=[
  {id:'pis',n:'Pistacho',d:'Crema de pistacho y pistachos picados en las puntas.',p:3600,img:'img/sabores.webp',bg:'#D1833F',fg:'#003893',fr:'#003893',bb:'#003893',bf:'#FDF8F1',t:'#80AA48'},
  {id:'roj',n:'Frutos rojos',d:'Crema de queso con frutos rojos y crocante rosado.',p:3400,img:'img/cuatro.webp',bg:'#BFA8E1',fg:'#003893',fr:'#881317',bb:'#003893',bf:'#FDF8F1',t:'#FF716D'}
 ];
+
+// Home: cada plato es un ítem del menú. Cambiá textos, links y tubos acá.
+const MENU=[
+ {t:'Sabores',h:'#sabores',tubo:'t7',a:-34},
+ {t:'Armá tu caja',h:'#caja',tubo:'t9',a:24},
+ {t:'Cómo pedir',h:'#pedir',tubo:'t12',a:-18},
+ {t:'Regalos',h:'#caja',tubo:'t8',a:38},
+ {t:'Que suene el crunch',h:'#sabores',tubo:'duo',a:-8,w:1},
+ {t:'Instagram',h:'https://instagram.com/croccanti',tubo:'t13',a:-40},
+ {t:'Eventos',h:'#contacto',tubo:'t10',a:16},
+ {t:'Mayoristas',h:'#contacto',tubo:'t6',a:-26},
+ {t:'Contacto',h:'#contacto',tubo:'t5',a:32}
+];
+const PL=[['#305f9b','#1d4677','#FDF8F1'],['#c5884e','#ad682f','#FDF8F1'],['#e5d9c5','#d8cab2','#003893'],['#943e4a','#7a2a34','#F9DA81'],['#e3ce9f','#d3ba81','#881317'],['#5c3e33','#472820','#F9DA81'],['#d3b5d6','#c198bb','#003893'],['#eac6b0','#deb194','#881317'],['#b2bfa7','#97a88e','#003893']];
+$('mesa').insertAdjacentHTML('beforeend',MENU.map((m,i)=>{
+  const [l,r,ink]=PL[i], ext=m.h.startsWith('http'), lab=m.t.toUpperCase()+' \u2726 ';
+  const n=Math.max(1,Math.round(236/(lab.length*4.6)));
+  return `<a class="pl" href="${m.h}"${ext?' target="_blank" rel="noopener"':''} style="--l:${l};--r:${r};--ink:${ink}">
+<img class="pt" src="img/plato-${i+1}.webp" alt="" ${i>2?'loading="lazy"':''}>
+<span class="tb${m.w?' w':''}" style="--a:${m.a}deg"><img src="img/${m.tubo}.webp" alt=""></span>
+<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="rg${i}" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><g><text><textPath href="#rg${i}" textLength="257" lengthAdjust="spacing">${lab.repeat(n)}</textPath></text></g></svg>
+<span class="sr">${m.t}</span></a>`}).join(''));
 const S=[6,12];
 let st={size:6,items:[]};
 try{const s=JSON.parse(localStorage.getItem('croc-caja'));if(s&&S.includes(s.size))st={size:s.size,items:s.items.filter(i=>F.some(f=>f.id===i)).slice(0,s.size)}}catch(e){}
