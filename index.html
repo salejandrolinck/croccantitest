@@ -42,6 +42,9 @@ h1,h2,h3{margin:0}
 #ld.open .dr.l{transform:translateX(-52%)}#ld.open .dr.r{transform:translateX(52%)}
 #ld.open{background:transparent}
 #ld.gone{opacity:0;transition:opacity .6s}
+.up{position:absolute;left:65.44%;top:55.03%;width:.95%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;opacity:0;background:radial-gradient(circle,#fffbe8 0 22%,#ffd36a 45%,rgba(255,170,40,.65) 62%,transparent 72%);box-shadow:0 0 6px 2px rgba(255,190,70,.7),0 0 18px 8px rgba(255,170,40,.35);mix-blend-mode:screen;transition:opacity .35s ease}
+#ld.call .up{opacity:1;animation:glow 1.4s ease-in-out .35s infinite alternate}
+@keyframes glow{to{box-shadow:0 0 8px 3px rgba(255,200,80,.85),0 0 26px 12px rgba(255,170,40,.45)}}
 .hint{position:absolute;left:0;right:0;top:24%;text-align:center;font:500 clamp(17px,1.7vw,30px)/1 Jost,Futura,'Century Gothic',sans-serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#5C2918;text-shadow:0 1px 0 rgba(255,235,220,.5);opacity:0;animation:hin 1.2s ease .6s forwards;transition:opacity .5s}
 .hint i{display:block;width:44px;height:1px;margin:14px auto 0;background:currentColor;opacity:.5}
 @keyframes hin{to{opacity:.9}}
@@ -98,7 +101,7 @@ body{overflow:hidden}
 <div id="ld">
   <div class="strip" id="strip">
     <div class="sc desk"><button id="bell" aria-label="Tocá el timbre dos veces para entrar"><span class="bl"><img class="bk" src="img/timbre-boton.webp" alt=""><img class="bb" src="img/timbre.webp" alt=""></span><i class="wv"></i><i class="wv"></i></button><p class="hint">Tocá dos veces<i></i></p></div>
-    <div class="sc lift" aria-hidden="true"><div class="dr l"></div><div class="dr r"></div></div>
+    <div class="sc lift" aria-hidden="true"><div class="dr l"></div><div class="dr r"><i class="up"></i></div></div>
   </div>
 </div>
 <main class="mesa" id="mesa"><h1 class="sr">Croccanti · Que suene el crunch. Memotest: levantá los platos y encontrá los pares.</h1></main>
@@ -175,6 +178,7 @@ if(ld){
   const finish=async()=>{if(done)return;done=true;
     ld.classList.add('turn');await W(2250);           // la cámara gira hacia el ascensor
     ld.classList.add('walk');await W(1750);           // camina hasta las puertas
+    click();ld.classList.add('call');await W(1100);      // se enciende SUBIR
     ding();await W(250);ld.classList.add('open');document.body.classList.remove('lock');await W(1300);
     ld.classList.add('gone');await W(650);ld.remove()};
   // ding de timbre de recepción, sintetizado (sin archivos de audio)
@@ -190,6 +194,9 @@ if(ld){
     const hp=ac.createBiquadFilter(),nv=ac.createGain();hp.type='highpass';hp.frequency.value=3000;nv.gain.value=.25;
     n.buffer=b;n.connect(hp).connect(nv).connect(out);n.start(t);
   }catch(e){}};
+  const click=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+    const o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(600,t+.03);
+    v.gain.setValueAtTime(.08,t);v.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.07)}catch(e){}};
   const bell=$('bell');
   bell.addEventListener('click',()=>{
     if(done)return;hits++;ding();
